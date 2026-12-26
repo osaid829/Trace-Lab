@@ -73,19 +73,18 @@ All arbitrary HTTP traffic runs through `apps/server`. The browser is not a gene
 
 ```bash
 npm install
-cp .env.example .env
 npm run dev
 ```
 
 Open `http://localhost:5173`. The local service binds to `127.0.0.1:4310` by default.
 
-For local API testing, explicitly opt in from `.env`:
+To enable requests to loopback or private-network targets for local development, create a `.env` file in the repository root containing:
 
 ```dotenv
 TRACELAB_ALLOW_PRIVATE_TARGETS=true
 ```
 
-This permits loopback and private-network targets for development-only testing. Cloud metadata, link-local, multicast, unspecified, broadcast, and reserved destinations remain blocked. Leave the setting `false` unless local/private targets are required.
+This opt-in permits loopback and private-network targets. Cloud metadata, link-local, multicast, unspecified, broadcast, and reserved destinations remain blocked. Leave the setting unset or `false` unless local/private targets are required.
 
 ## Verify the project
 
