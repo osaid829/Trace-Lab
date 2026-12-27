@@ -13,7 +13,7 @@ npm run dev
 
 Open `http://localhost:5173`. The local service listens on `127.0.0.1:4310` by default.
 
-To exercise a local or private target, create a root `.env` file and set `TRACELAB_ALLOW_PRIVATE_TARGETS=true`. Keep the option unset or `false` unless the target is part of your local development workflow.
+To exercise a local or private target, start the process with `TRACELAB_ALLOW_PRIVATE_TARGETS=true npm run dev`. The server reads optional `TRACELAB_*` settings from the process environment and does not load `.env` files. Keep the option unset or `false` unless the target is part of your local development workflow.
 
 ## Before opening a pull request
 
