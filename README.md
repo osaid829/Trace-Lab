@@ -78,13 +78,13 @@ npm run dev
 
 Open `http://localhost:5173`. The local service binds to `127.0.0.1:4310` by default.
 
-To enable requests to loopback or private-network targets for local development, create a `.env` file in the repository root containing:
+The server reads optional `TRACELAB_*` settings from its process environment; it does not load `.env` files. The values in `.env.example` document the defaults, so copying that file to `.env` is unnecessary. To allow requests to loopback or private-network targets for local development, start TraceLab with:
 
-```dotenv
-TRACELAB_ALLOW_PRIVATE_TARGETS=true
+```bash
+TRACELAB_ALLOW_PRIVATE_TARGETS=true npm run dev
 ```
 
-This opt-in permits loopback and private-network targets. Cloud metadata, link-local, multicast, unspecified, broadcast, and reserved destinations remain blocked. Leave the setting unset or `false` unless local/private targets are required.
+This development-only opt-in permits loopback and private-network targets. Cloud metadata, link-local, multicast, unspecified, broadcast, and reserved destinations remain blocked. Leave the setting unset or `false` unless local/private targets are required.
 
 ## Verify the project
 
@@ -112,12 +112,12 @@ Read the full [security model](./docs/security-model.md) before opting into priv
 
 ## Local data and reset
 
-The default database is `.data/tracelab.sqlite`. SQLite WAL, shared-memory, journal, build, test, and environment files are ignored by Git.
+The default database is `apps/server/.data/tracelab.sqlite`. SQLite WAL, shared-memory, journal, build, test, and environment files are ignored by Git.
 
 To reset TraceLab, stop the development service and remove only these files:
 
 ```bash
-rm -f .data/tracelab.sqlite .data/tracelab.sqlite-wal .data/tracelab.sqlite-shm .data/tracelab.sqlite-journal
+rm -f apps/server/.data/tracelab.sqlite apps/server/.data/tracelab.sqlite-wal apps/server/.data/tracelab.sqlite-shm apps/server/.data/tracelab.sqlite-journal
 ```
 
 Do not use a broad filesystem deletion command. The `Local` environment is recreated automatically on the next server start. For backup, stop the service and copy the database or use the built-in JSON export.
